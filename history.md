@@ -160,6 +160,21 @@ Catatan ini berisi pembaruan penting pada aplikasi Sistem Informasi Manajemen St
 
 ---
 
+## 2026-12-16
+
+### Penyederhanaan Form Registrasi & Perbaikan Konfigurasi Workspace API
+
+- **Frontend UI (`apps/web/src/components/LoginPage.jsx`)**:
+  - Menghapus bagian pilihan **Peran / Hak Akses** (`Pemilik`, `Admin`, `Kasir`) pada tab **Daftar Akun Baru**.
+  - Pendaftaran akun baru kini otomatis menetapkan `role: "pemilik"` secara default.
+- **Konfigurasi Workspace Backend (`apps/api/package.json`)**:
+  - Menambahkan `apps/api/package.json` (`warung-stok-api`) dengan script `dev` dan `start` (`node server.js`) agar `npm run dev` dari root monorepo dapat menjalankan backend API bersamaan dengan frontend (`apps/web`).
+- **Verifikasi**:
+  - Sintaks JSX `apps/web/src/components/LoginPage.jsx` terverifikasi menggunakan `esbuild` tanpa error.
+  - Server backend `apps/api` berhasil dijalankan di `http://localhost:3000`.
+
+---
+
 ## Catatan Pembaruan Berikutnya
 
 Gunakan bagian ini untuk menambahkan perubahan baru. Format yang disarankan:
