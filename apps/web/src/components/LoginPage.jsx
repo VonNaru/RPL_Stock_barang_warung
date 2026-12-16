@@ -29,7 +29,6 @@ export default function LoginPage({
   const [regNama, setRegNama] = useState("");
   const [regUsername, setRegUsername] = useState("");
   const [regPassword, setRegPassword] = useState("");
-  const [regRole, setRegRole] = useState("pemilik");
   const [showRegPassword, setShowRegPassword] = useState(false);
 
   const switchMode = (newMode) => {
@@ -51,7 +50,7 @@ export default function LoginPage({
         nama_lengkap: regNama.trim(),
         username: regUsername.trim(),
         password: regPassword,
-        role: regRole,
+        role: "pemilik",
       });
     }
   };
@@ -254,32 +253,6 @@ export default function LoginPage({
                   >
                     {showRegPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-700">
-                  Peran / Hak Akses
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { key: "pemilik", label: "Pemilik" },
-                    { key: "admin", label: "Admin" },
-                    { key: "kasir", label: "Kasir" },
-                  ].map((r) => (
-                    <button
-                      key={r.key}
-                      type="button"
-                      onClick={() => setRegRole(r.key)}
-                      className={`rounded-xl border py-2 text-center text-xs font-bold transition ${
-                        regRole === r.key
-                          ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-                          : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                      }`}
-                    >
-                      {r.label}
-                    </button>
-                  ))}
                 </div>
               </div>
 
