@@ -53,6 +53,7 @@ RPL_Stock_warung/
 │   │   ├── middleware/       # Auth & Multi-Tenant Middleware
 │   │   ├── routes/           # REST API Routes (auth, barang, transaksi, pesanan, dashboard)
 │   │   ├── services/         # Business Logic Layer & Validasi
+│   │   ├── package.json      # Konfigurasi workspace backend
 │   │   ├── server.js         # Entry Point Express Server
 │   │   └── supabase.js       # Inisialisasi Supabase Client
 │   └── web/                  # Frontend React 19 + Vite + Tailwind CSS (Port 5173)
@@ -131,7 +132,7 @@ DEFAULT_KASIR_USERNAME=kasir
 DEFAULT_KASIR_PASSWORD=kasir123
 ```
 
-> ⚠️ **Catatan Keamanan:** Gunakan `service_role key` untuk backend agar dapat menjalankan stored procedure. Jangan pernah membagikan atau meng-*commit* file `.env` ke Git!
+> ⚠️ **Catatan Keamanan & Format:** Gunakan `service_role key` untuk backend agar dapat menjalankan stored procedure, pastikan `SUPABASE_URL` hanya berisi base Project URL (tanpa akhiran `/rest/v1/`), dan jangan pernah membagikan atau meng-*commit* file `.env` ke Git!
 
 ### 2. Frontend (Opsional - `apps/web/.env`)
 Secara *default*, frontend memanggil API di `http://localhost:3000/api`. Jika backend berjalan di alamat/port berbeda (misal saat deploy):
@@ -150,7 +151,7 @@ Aplikasi menyediakan akun bawaan dengan katalog stok yang sudah terpisah (*multi
 | **Admin** | `admin` | `admin123` | Administrator | Beras Maknyuss 5kg, Minyak Bimoli 2L, Gula Gulaku 1kg |
 | **Kasir** | `kasir` | `kasir123` | Kasir | Indomie Goreng Dus, Kopi Kapal Api Dus, Teh Sariwangi |
 
-> 💡 **Buat Akun Mandiri:** Anda juga dapat mengklik tab **"Daftar Akun Baru"** pada halaman login untuk membuat toko baru Anda sendiri.
+> 💡 **Buat Akun Mandiri:** Anda juga dapat mengklik tab **"Daftar Akun Baru"** pada halaman login untuk membuat toko baru Anda sendiri (akun baru otomatis terdaftar dengan peran **Pemilik**).
 
 ---
 

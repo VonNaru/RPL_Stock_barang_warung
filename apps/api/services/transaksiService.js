@@ -102,3 +102,10 @@ const calculateStockMutation = ({ currentStock, jenis_transaksi, jumlah }) => {
 
   throw new Error("Jenis transaksi tidak dikenal. Gunakan 'masuk' atau 'keluar'.");
 };
+
+module.exports = {
+  isPositiveInteger,
+  isNonNegativeNumber,
+  validateTransaksiInput,
+  calculateStockMutation
+};

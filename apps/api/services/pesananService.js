@@ -102,4 +102,11 @@ const processOrderCompletion = ({ order, currentStock }) => {
   };
 };
 
-module.exports = { processOrderCompletion };
+module.exports = {
+  isPositiveInteger,
+  validatePesananInput,
+  determineInitialOrderStatus,
+  canCompleteOrder,
+  canCancelOrder,
+  processOrderCompletion
+};
